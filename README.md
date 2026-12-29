@@ -1,18 +1,19 @@
 # BatterWatch Capstone
 
+Wokwi simulation: https://wokwi.com/projects/484727728375146497
 A complete IoT system that watches dosa/idli batter ferment: ESP32 device, MQTT transport and a web dashboard.
 
 ## System diagram
 ```mermaid
 flowchart LR
-  S[DHT22 + HC-SR04] --> E[ESP32: sample, queue, alert]
-  E --> A[LED + buzzer]
-  E -- "MQTT /data" --> B((MQTT broker))
-  B --> R[receiver.py]
-  R -- "MQTT /ack" --> B
-  B -- "ack" --> E
-  R --> C[(readings.csv)]
-  C --> D[Dashboard in browser]
+  S["DHT22 and HC-SR04"] --> E["ESP32 device"]
+  E --> A["LED and buzzer"]
+  E -->|data| B["MQTT broker"]
+  B -->|data| R["receiver.py"]
+  R -->|ack| B
+  B -->|ack| E
+  R --> C["readings.csv"]
+  C --> D["Web dashboard"]
 ```
 
 ## Run it
