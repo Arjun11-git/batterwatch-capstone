@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatterWatch</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px;background:#111827;color:#f3f4f6}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{flex:1;min-width:140px;background:#1f2937;border-radius:10px;padding:14px}
+.card b{display:block;font-size:2rem}
+#state{padding:12px;border-radius:10px;background:#374151}
+svg{width:100%;background:#1f2937;border-radius:10px}
+</style>
+<h1>BatterWatch</h1>
+<p id="state">Waiting for data…</p>
+<div class="cards">
+<div class="card">Rise<b id="rise">–</b></div>
+<div class="card">Temperature<b id="temp">–</b></div>
+<div class="card">Humidity<b id="hum">–</b></div>
+</div>
+<h3>Rise over time (%)</h3>
+<svg viewBox="0 0 600 200"><line id="goal" x1="0" x2="600" stroke="#f59e0b" stroke-dasharray="6"/><polyline id="line" fill="none" stroke="#34d399" stroke-width="3"/></svg>
+<p id="info"></p>
+<script>
+const $ = id => document.getElementById(id), READY = 60;
+async function refresh() {
+  try {
+    const rows = await (await fetch('/data')).json();
+    if (!rows.length) return;
+    const last = rows[rows.length - 1];
+    const age = Math.round((Date.now() - new Date(last.measured_at)) / 1000);
+    $('rise').textContent = last.rise + '%';
+    $('temp').textContent = last.temp + ' °C';
+    $('hum').textContent = last.hum + '%';
+    const batch = rows.filter(r => r.boot === last.boot);
+    const ready = batch.some(r => +r.rise >= READY);
+    $('state').textContent = age > 30 ? `No new data for ${age} s. The device may be offline.`
+      : ready ? 'Batter is ready!' : 'Fermenting…';
+    $('state').style.background = age > 30 ? '#7f1d1d' : ready ? '#065f46' : '#374151';
+    const times = batch.map(r => +new Date(r.measured_at));
+    const span = times[times.length - 1] - times[0] || 1;
+    const max = Math.max(100, ...batch.map(r => +r.rise));
+    const y = v => 190 - Math.max(0, v) / max * 180;
+    $('line').setAttribute('points', batch.map((r, i) => `${(times[i] - times[0]) / span * 600},${y(+r.rise)}`).join(' '));
+    $('goal').setAttribute('y1', y(READY));
+    $('goal').setAttribute('y2', y(READY));
+    $('info').textContent = `Last measured ${new Date(last.measured_at).toLocaleTimeString()} · ${batch.length} readings shown`;
+  } catch (e) {
+    $('state').textContent = 'Cannot reach receiver.py';
+  }
+}
+refresh();
+setInterval(refresh, 2000);
+</script>

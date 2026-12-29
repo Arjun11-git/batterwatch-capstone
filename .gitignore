@@ -1,0 +1,4 @@
+secrets.h
+config.py
+readings.csv
+__pycache__/

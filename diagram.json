@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "author": "BatterWatch",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "wokwi-esp32-devkit-v1",
+   "id": "esp",
+   "left": 0,
+   "top": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-dht22",
+   "id": "dht",
+   "left": -160,
+   "top": -80,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-hc-sr04",
+   "id": "us",
+   "left": 180,
+   "top": -120,
+   "attrs": {
+    "distance": "12"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led",
+   "left": -150,
+   "top": 80,
+   "attrs": {
+    "color": "green"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r",
+   "left": -150,
+   "top": 160,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-buzzer",
+   "id": "bz",
+   "left": 180,
+   "top": 40,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "btn",
+   "left": 180,
+   "top": 150,
+   "attrs": {
+    "color": "red"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX0",
+   "$serialMonitor:RX",
+   "green",
+   []
+  ],
+  [
+   "esp:RX0",
+   "$serialMonitor:TX",
+   "green",
+   []
+  ],
+  [
+   "dht:VCC",
+   "esp:3V3",
+   "green",
+   []
+  ],
+  [
+   "dht:GND",
+   "esp:GND.1",
+   "green",
+   []
+  ],
+  [
+   "dht:SDA",
+   "esp:D15",
+   "green",
+   []
+  ],
+  [
+   "us:VCC",
+   "esp:VIN",
+   "green",
+   []
+  ],
+  [
+   "us:GND",
+   "esp:GND.1",
+   "green",
+   []
+  ],
+  [
+   "us:TRIG",
+   "esp:D5",
+   "green",
+   []
+  ],
+  [
+   "us:ECHO",
+   "esp:D18",
+   "green",
+   []
+  ],
+  [
+   "esp:D2",
+   "r:1",
+   "green",
+   []
+  ],
+  [
+   "r:2",
+   "led:A",
+   "green",
+   []
+  ],
+  [
+   "led:C",
+   "esp:GND.1",
+   "green",
+   []
+  ],
+  [
+   "bz:2",
+   "esp:D4",
+   "green",
+   []
+  ],
+  [
+   "bz:1",
+   "esp:GND.1",
+   "green",
+   []
+  ],
+  [
+   "btn:1.l",
+   "esp:D19",
+   "green",
+   []
+  ],
+  [
+   "btn:2.l",
+   "esp:GND.1",
+   "green",
+   []
+  ]
+ ]
+}
